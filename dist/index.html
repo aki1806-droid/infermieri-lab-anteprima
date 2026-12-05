@@ -1,8 +1,120 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Allenati al concorso infermieri con quesiti commentati e spiegazioni video."><title>Infermieri Lab · CISL FP Padova Rovigo</title><link rel="icon" href="assets/prevenzione.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script defer src="bank.js"></script><script defer src="app.js"></script></head><body>
-<a class="skip" href="#quiz">Vai al quiz</a>
-<header><div class="brand"><img src="assets/cisl-fp-padova-rovigo.png" alt="CISL FP Padova Rovigo" width="245" height="119"><div><b>Infermieri Lab</b><span>LABORATORIO DI PREPARAZIONE</span></div></div><div class="tag">ANTEPRIMA PER REVISIONE</div></header>
-<main><section class="intro"><div class="hero-copy"><div class="eyebrow"><span class="dot"></span> PREPARAZIONE AL CONCORSO</div><h1>Studia il perché,<br><em>non solo la risposta.</em></h1><p>Scegli una risposta e guarda un mini-video che spiega il concetto chiave.</p><a class="hero-start" href="#quiz">Vai alla domanda</a></div><img class="studio" src="assets/studio.svg" alt="" width="640" height="405"></section>
-<section class="path" aria-label="Argomenti"><div class="path-head"><h2>Scegli il tuo allenamento</h2><button id="mix" class="secondary">Avvia un quiz misto (30)</button></div><div id="topic-cards" class="topic-cards"></div></section>
-<div class="layout"><section class="card" id="quiz" aria-label="Simulatore" tabindex="-1"></section><aside><section class="panel"><div class="eyebrow">LA TUA SESSIONE</div><div class="score-row"><div class="score"><strong id="score">0/0</strong><span>risposte corrette</span></div><div class="ring" id="ring" aria-hidden="true"><span id="accuracy">—</span></div></div><label for="topic">Argomento della sessione</label><select id="topic"><option value="">Tutti gli argomenti</option></select><label for="lesson">Lezione della sessione</label><select id="lesson"><option value="">Tutte le lezioni</option></select><button id="restart" class="secondary">Ricomincia</button><button id="review" class="secondary" disabled>Ripassa gli errori</button><button id="saved" class="secondary" disabled>Apri i salvati</button></section>
-<section class="panel note"><div class="eyebrow">COME FUNZIONA</div><ol><li>Rispondi e guarda il video.</li><li>Salva i quesiti da riprendere.</li><li>A fine sessione, ripassa gli errori.</li></ol><p><strong id="total"></strong> quesiti non ufficiali. Le bozze cliniche non sono ancora validate da un revisore. Il progresso resta in questo browser.</p></section></aside></div>
-<footer>Infermieri Lab · CISL FP Padova Rovigo<br>Materiale di esercitazione. Non sostituisce protocolli e procedure cliniche.</footer></main></body></html>
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103e38">
+  <meta name="description" content="Preparazione al concorso infermieri con quesiti commentati, video e simulazioni. Un progetto CISL FP Padova Rovigo.">
+  <title>Infermieri Lab · CISL FP Padova Rovigo</title>
+  <link rel="icon" href="assets/prevenzione.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=2000-2">
+  <script defer src="bank.js?v=2000-2"></script>
+  <script defer src="exam.js?v=2000-2"></script>
+  <script defer src="studio.js?v=2000-2"></script>
+  <script defer src="app.js?v=2000-2"></script>
+</head>
+<body>
+  <a class="skip" href="#contenuto">Vai al contenuto</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="identity">
+        <img src="assets/cisl-fp-padova-rovigo.png" alt="CISL FP Padova Rovigo" width="245" height="119">
+        <span class="wordmark">Infermieri <em>Lab</em></span>
+      </div>
+      <nav class="main-nav" aria-label="Navigazione principale">
+        <a data-view="allenamento" href="#allenamento" aria-current="page">Allenamento</a>
+        <a data-view="cerca" href="#cerca">Cerca</a>
+        <a data-view="esame" href="#esame">Esame</a>
+        <a data-view="progressi" href="#progressi">Progressi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto" class="shell" tabindex="-1">
+    <section id="allenamento" data-page="allenamento" aria-labelledby="titolo-allenamento">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="kicker hero-kicker">Anteprima per revisione</p>
+          <h1 id="titolo-allenamento">Concorso <em>infermieri.</em></h1>
+          <p class="hero-lead">Allenati con <strong id="total">2.000</strong> quesiti, confronta le risposte e approfondisci ogni spiegazione con un video.</p>
+          <a class="hero-link" href="#quiz">Vai al quesito <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-photo">
+          <img src="assets/studio-infermieristico.webp" alt="" width="1350" height="900" fetchpriority="high">
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Allenamento</h2>
+        <button id="mix" class="secondary mix-button" type="button">Quiz misto <span>· 30 quesiti</span></button>
+      </div>
+      <div class="training-layout">
+        <div class="quiz-column">
+          <section class="card quiz-card" id="quiz" aria-label="Quesito e risposte" tabindex="-1"></section>
+          <details class="module-browser">
+            <summary>Scegli un modulo</summary>
+            <div id="topic-cards" class="topic-cards"></div>
+          </details>
+        </div>
+        <aside class="session-panel" aria-labelledby="session-title">
+          <div class="session-heading">
+            <h2 id="session-title">La tua sessione</h2>
+          </div>
+          <div class="score-row">
+            <div class="score"><strong id="score">0/0</strong><span>risposte corrette</span></div>
+            <div class="ring" id="ring" aria-hidden="true"><span id="accuracy">—</span></div>
+          </div>
+          <div class="session-filters">
+            <label for="topic">Modulo</label>
+            <select id="topic"><option value="">Tutti gli argomenti</option></select>
+            <label for="lesson">Lezione</label>
+            <select id="lesson"><option value="">Tutte le lezioni</option></select>
+          </div>
+          <div class="session-actions">
+            <button id="review" class="secondary" type="button" disabled>Ripassa gli errori</button>
+            <button id="saved" class="secondary" type="button" disabled>Apri i salvati</button>
+            <button id="restart" class="text-button" type="button">Ricomincia</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="cerca" data-page="cerca" class="study-page" aria-labelledby="titolo-cerca" hidden>
+      <div class="page-heading">
+        <h1 id="titolo-cerca">Cerca un quesito</h1>
+        <p>Trova una domanda per parola chiave, modulo, lezione o codice (es. Q980).</p>
+      </div>
+      <div class="card search-panel">
+        <label for="search-input">Parole da cercare</label>
+        <input id="search-input" type="search" placeholder="Es. igiene delle mani" autocomplete="off" spellcheck="false">
+        <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+        <div id="search-results" class="search-results"></div>
+        <button id="search-more" class="secondary" type="button" hidden>Mostra altri risultati</button>
+      </div>
+    </section>
+
+    <section id="esame" data-page="esame" class="study-page" aria-labelledby="titolo-esame" hidden>
+      <div class="page-heading">
+        <h1 id="titolo-esame">Prova d’esame</h1>
+      </div>
+      <div id="exam-panel" class="card exam-panel"></div>
+    </section>
+
+    <section id="progressi" data-page="progressi" class="study-page" aria-labelledby="titolo-progressi" hidden>
+      <div class="page-heading">
+        <h1 id="titolo-progressi">I tuoi progressi</h1>
+        <p>Segui il tuo allenamento nel tempo. I dati restano salvati in questo browser.</p>
+      </div>
+      <div id="progress-summary" class="progress-summary"></div>
+      <div class="section-head"><h2>Progressi per modulo</h2></div>
+      <div id="progress-modules" class="progress-modules"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">Infermieri Lab <span>· CISL FP Padova Rovigo</span></p>
+      <p>Materiale di esercitazione. Quesiti clinici in attesa di revisione professionale.</p>
+    </div>
+  </footer>
+</body>
+</html>
